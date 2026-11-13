@@ -32,9 +32,10 @@ PIPELINE_SCRIPTS = [
     ("Stage 13: Shapefile Methane Emissions & Mitigation MRV", "src/14_methane_analysis_from_user_shapefile.py"),
     ("Stage 14: Web GIS Dashboard & FTW Live Maps Asset Builder", "src/06_export_web_dashboard_assets.py"),
     ("Stage 15: Comprehensive Soil Science & Typology Suite", "src/10_generate_soil_maps_and_typology.py"),
-    ("Stage 16: Professional Publication Documentation", "src/07_update_readme.py"),
-    ("Stage 17: Automated Git & GitHub Remote Synchronization", "src/04_push_to_github.py")
+    ("Stage 16: Professional Publication Documentation", "src/07_update_readme.py")
 ]
+
+OPTIONAL_GIT_SYNC = ("Stage 17: Automated Git & GitHub Remote Synchronization", "src/04_push_to_github.py")
 
 def main():
     print("=" * 85)
@@ -42,8 +43,12 @@ def main():
     print("=" * 85)
     start_time = time.time()
 
-    for idx, (stage_name, script_path) in enumerate(PIPELINE_SCRIPTS, 1):
-        print(f"\n[RUNNING STEP {idx}/{len(PIPELINE_SCRIPTS)}] {stage_name} ({script_path})...")
+    scripts = list(PIPELINE_SCRIPTS)
+    if "--sync-github" in sys.argv:
+        scripts.append(OPTIONAL_GIT_SYNC)
+
+    for idx, (stage_name, script_path) in enumerate(scripts, 1):
+        print(f"\n[RUNNING STEP {idx}/{len(scripts)}] {stage_name} ({script_path})...")
         t0 = time.time()
         ret = subprocess.run([sys.executable, script_path], check=False)
         elapsed = time.time() - t0

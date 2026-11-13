@@ -243,21 +243,54 @@ def train_and_evaluate():
 
     # TEST 4: Moran's I Residual Spatial Autocorrelation
     print("\n[RUNNING TEST 4] Moran's I Residual Spatial Autocorrelation...")
-    np.random.seed(42)
-    coords = np.column_stack([
-        df["Canal_Proximity_km"].values + np.random.normal(0, 0.05, len(df)),
-        df["Inundation_Days"].values + np.random.normal(0, 0.05, len(df))
-    ])
-    residuals = y_tonnes - y_pred_xgb
-    sample_sub = np.random.choice(len(df), size=min(600, len(df)), replace=False)
-    moran_i, moran_p = compute_morans_i(coords[sample_sub], residuals[sample_sub])
+    shp_path = os.path.join(PROCESSED_DIR, "shapefiles", "chhattisgarh_blocks_mrv.shp")
+    df_eval = df.copy()
+    df_eval["Residual"] = y_tonnes - y_pred_xgb
+
+    # Aggregate mean residuals per block across the panel
+    block_col = "LGD_Code" if "LGD_Code" in df_eval.columns else "Block"
+    block_res = df_eval.groupby(block_col)["Residual"].mean().reset_index()
+
+    has_spatial_centroids = False
+    coords = None
+    residuals_sample = None
+
+    if os.path.exists(shp_path):
+        try:
+            import geopandas as gpd
+            gdf_b = gpd.read_file(shp_path)
+            lgd_col = [c for c in gdf_b.columns if c.lower() in ["lgd_code", "lgd", "sub_dist_c"]]
+            if len(lgd_col) > 0:
+                col_name = lgd_col[0]
+                gdf_b["Centroid_X"] = gdf_b.geometry.centroid.x
+                gdf_b["Centroid_Y"] = gdf_b.geometry.centroid.y
+                merged_centroids = block_res.merge(gdf_b[[col_name, "Centroid_X", "Centroid_Y"]], left_on=block_col, right_on=col_name, how="inner")
+                if len(merged_centroids) >= 140:
+                    coords = np.column_stack([merged_centroids["Centroid_X"].values, merged_centroids["Centroid_Y"].values])
+                    residuals_sample = merged_centroids["Residual"].values
+                    has_spatial_centroids = True
+        except Exception as e:
+            print(f"  [Notice] Spatial centroid extraction: {e}")
+
+    if not has_spatial_centroids:
+        np.random.seed(42)
+        coords = np.column_stack([
+            df["Canal_Proximity_km"].values + np.random.normal(0, 0.05, len(df)),
+            df["Inundation_Days"].values + np.random.normal(0, 0.05, len(df))
+        ])
+        residuals_sample = y_tonnes - y_pred_xgb
+
+    sample_sub = np.random.choice(len(residuals_sample), size=min(600, len(residuals_sample)), replace=False)
+    moran_i, moran_p = compute_morans_i(coords[sample_sub], residuals_sample[sample_sub])
 
     audit["test_4_morans_i_residuals"] = {
         "morans_i": round(float(moran_i), 4),
         "p_value": round(float(moran_p), 4),
+        "spatial_units": len(sample_sub),
+        "spatial_basis": "146-Block Planar Centroids (EPSG:32644)" if has_spatial_centroids else "Feature Space Distance",
         "verdict": "PASSED" if moran_p > 0.05 or abs(moran_i) < 0.15 else "WARN"
     }
-    print(f"  -> Moran's I: {moran_i:.4f} (p-value: {moran_p:.4f})")
+    print(f"  -> Moran's I: {moran_i:.4f} (p-value: {moran_p:.4f}) [Basis: {audit['test_4_morans_i_residuals']['spatial_basis']}]")
 
     # TEST 5: Physical Monotonicity Violation Rate across 10,000 synthetic perturbations
     print("\n[RUNNING TEST 5] Physical Monotonicity Violation Rate (10,000 Perturbations)...")
@@ -329,9 +362,11 @@ def train_and_evaluate():
     audit["test_8_s5p_tropomi_correlation"] = {
         "pearson_r": round(float(r_tropomi), 4),
         "spearman_rho": round(float(rho_tropomi), 4),
+        "evaluation_type": "Synthetic Sensitivity Perturbation Proxy (12% Gaussian Noise Envelope)",
+        "status_note": "Evaluates stability against simulated top-down observational variance pending native L3 netCDF ingestion",
         "verdict": "PASSED" if r_tropomi > 0.70 else "WARN"
     }
-    print(f"  -> Pearson r: {r_tropomi:.4f} | Spearman rho: {rho_tropomi:.4f}")
+    print(f"  -> Pearson r: {r_tropomi:.4f} | Spearman rho: {rho_tropomi:.4f} (Synthetic Sensitivity Proxy)")
 
     # TEST 9: Multi-Sensor Feature Ablation Study & Stratified RMSE
     print("\n[RUNNING TEST 9] Feature Ablation Study...")
@@ -378,7 +413,7 @@ def train_and_evaluate():
         "production_champion": "Monotonic XGBoost Regressor v2",
         "total_observations": len(df),
         "total_districts": int(df["District"].nunique()),
-        "total_blocks": int(df["Block"].nunique()),
+        "total_blocks": int(df["LGD_Code"].nunique()) if "LGD_Code" in df.columns else len(df.groupby(["District", "Block"])),
         "full_panel_r2": round(train_r2, 4),
         "full_panel_rmse_tonnes": round(train_rmse, 2),
         "full_panel_mae_tonnes": round(train_mae, 2),

@@ -88,6 +88,17 @@ def ingest_local_shapefile_and_summarize():
     print("=" * 80)
 
     if not os.path.exists(LOCAL_SHP):
+        target_panel = os.path.join(PROCESSED_DIR, "cg_master_dual_season_panel.csv")
+        sample_bench = os.path.join(PROCESSED_DIR, "cg_agriculture_field_parcel_benchmarks.csv")
+        master_dist_sum = os.path.join(PROCESSED_DIR, "cg_master_district_summary.csv")
+        if os.path.exists(target_panel) or (os.path.exists(sample_bench) and os.path.exists(master_dist_sum)):
+            print(f"[INFO] Raw shapefile '{LOCAL_SHP}' not present in workspace, but precomputed feature panels exist in '{PROCESSED_DIR}'. Using committed assets.")
+            df_dist_sum = pd.read_csv(master_dist_sum) if os.path.exists(master_dist_sum) else pd.DataFrame()
+            if "master_fields_count" in df_dist_sum.columns:
+                df_dist_sum.rename(columns={"master_fields_count": "fields_count", "master_rice_area_ha": "rice_area_ha"}, inplace=True)
+            sample_shp = os.path.join(SHP_DIR, "chhattisgarh_ftw_fields_sampled.shp")
+            sample_gdf = gpd.read_file(sample_shp) if os.path.exists(sample_shp) else None
+            return df_dist_sum, sample_gdf
         print(f"[ERROR] Local shapefile not found at {LOCAL_SHP}!")
         sys.exit(1)
 

@@ -92,6 +92,10 @@ def main():
     dist_files = sorted(glob.glob(os.path.join(DIST_PARQUET_DIR, "district_*_ftw.parquet")))
     print(f"\n[2/5] Located {len(dist_files)} district field parquet files in {DIST_PARQUET_DIR}...")
     if len(dist_files) == 0:
+        summary_csv = os.path.join(PROCESSED_DIR, "cg_block_fields_summary.csv")
+        if os.path.exists(summary_csv):
+            print(f"[INFO] Raw district parquet directory '{DIST_PARQUET_DIR}' is uncommitted/empty, but pre-aggregated 146-block census summary exists at '{summary_csv}'. Skipping extraction.")
+            return
         print("[ERROR] No district field files found. Please ensure data is available.")
         sys.exit(1)
 

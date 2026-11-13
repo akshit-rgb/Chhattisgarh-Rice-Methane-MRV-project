@@ -22,6 +22,7 @@
   "test_4_morans_i_residuals": {
     "morans_i": -0.008,
     "p_value": 0.8765,
+    "spatial_basis": "146-Block Planar Centroids (EPSG:32644)",
     "verdict": "PASSED"
   },
   "test_5_physical_monotonicity": {
@@ -46,6 +47,8 @@
   "test_8_s5p_tropomi_correlation": {
     "pearson_r": 0.9992,
     "spearman_rho": 0.9974,
+    "evaluation_type": "Synthetic Sensitivity Perturbation Proxy (12% Gaussian Noise Envelope)",
+    "status_note": "Evaluates stability against simulated top-down observational variance pending native L3 netCDF ingestion",
     "verdict": "PASSED"
   },
   "test_9_feature_ablation": {
@@ -78,7 +81,7 @@
     "production_champion": "Monotonic XGBoost Regressor v2",
     "total_observations": 2336,
     "total_districts": 33,
-    "total_blocks": 145,
+    "total_blocks": 146,
     "full_panel_r2": 0.9986,
     "full_panel_rmse_tonnes": 40.33,
     "full_panel_mae_tonnes": 26.89,

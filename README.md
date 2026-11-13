@@ -55,25 +55,25 @@ Statewide 146-block cartographic atlas plate rendered directly from user `agricu
 
 ---
 
-### Plate 3: Coupled Rice Grain Yield vs. Methane Intensity Map
+### Plate 4: Coupled Rice Grain Yield vs. Methane Intensity Map
 Two-panel spatial assessment comparing satellite & rainfall-driven rice grain yield (t/ha) against yield-scaled methane intensity (kg CH4 / tonne grain harvested).
 ![Rice Grain Yield vs Methane Intensity Map](outputs/figures/09_rainfall_driven_rice_yield_vs_methane_intensity_map.png)
 
 ---
 
-### Plate 4: Statewide Groundwater Overdraft Stress & Rabi Summer Rice Map
+### Plate 5: Statewide Groundwater Overdraft Stress & Rabi Summer Rice Map
 Spatial bivariate cartography correlating CGWB Groundwater Extraction Stage (%) with Rabi summer rice methane emissions, identifying the critical overdraft corridor in the central plains command area (Patan, Dhamdha, Gurur, Balod, Bemetara).
 ![Groundwater Stress & Rabi Rice Map](outputs/figures/08_statewide_groundwater_stress_and_rabi_methane_map.png)
 
 ---
 
-### Plate 5: Statewide 146-Block Agricultural Field Density & Cadastral Insets (Block-Wise Census)
+### Plate 6: Statewide 146-Block Agricultural Field Density & Cadastral Insets (Block-Wise Census)
 Statewide 146-block field parcel density and measured rice extent directly derived from user `agriculture_field.shp` (14,405,396 parcels), featuring micro-scale 10m cadastral parcel insets for Patan (Durg command area) and Jagdalpur (Bastar plateau).
 ![Block Field Density Plate](outputs/figures/10_statewide_block_field_density_and_parcels.png)
 
 ---
 
-### Plate 6: 4-Panel Representative Block Cadastral Atlas (10m Resolution Parcels)
+### Plate 7: 4-Panel Representative Block Cadastral Atlas (10m Resolution Parcels)
 High-resolution 300 DPI cadastral maps for 4 key agro-climatic blocks showing exact 10m earthen bund boundaries (*Medh*), WRIS irrigation canals, and census holding statistics:
 ![Key Blocks Cadastral Atlas](outputs/figures/11_key_blocks_cadastral_10m_field_maps.png)
 

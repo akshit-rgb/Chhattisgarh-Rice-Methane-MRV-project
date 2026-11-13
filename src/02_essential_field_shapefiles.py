@@ -49,6 +49,10 @@ def generate_field_shapefiles():
     print("=" * 85)
 
     if not os.path.exists(MASTER_PARQUET):
+        target_shp = os.path.join(SHP_DIR, "chhattisgarh_agribound_ftw_agriculture_field.shp")
+        if os.path.exists(target_shp):
+            print(f"[INFO] Master parquet '{MASTER_PARQUET}' is uncommitted/not present, but generated shapefile '{target_shp}' already exists. Skipping re-extraction.")
+            return
         print(f"[ERROR] Master parquet not found at {MASTER_PARQUET}")
         sys.exit(1)
 
