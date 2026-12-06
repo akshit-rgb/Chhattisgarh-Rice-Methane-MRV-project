@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Chhattisgarh Rice Methane MRV Pipeline"
+type: software
+version: 0.2.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/akshit-rgb/Chhattisgarh-Rice-Methane-MRV-project"
+authors:
+  - family-names: "Vaishnav"
+    given-names: "Akshit"
+keywords:
+  - methane
+  - rice
+  - MRV
+  - Chhattisgarh
+  - remote-sensing
+  - IPCC-2019-Refinement

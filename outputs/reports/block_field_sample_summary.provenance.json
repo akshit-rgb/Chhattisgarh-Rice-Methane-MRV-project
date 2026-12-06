@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-12-06T04:15:43.823379+00:00",
+  "scope": "FTW committed sample only (19,800 polygons, 600/district); full 14.4M parcel parquet not committed",
+  "join_key": "block_id (immutable CG_LGD_<LGD_Code>)",
+  "area_crs": "ESRI:102028",
+  "inputs": {
+    "data\\raw\\boundaries\\chhattisgarh_blocks_146.geojson": {
+      "sha256": "6cb0c66cc3415f1e9108c8a1ce8fce3b54237e25212b85e1b69b2b091bc7bcc2"
+    },
+    "data\\processed\\shapefiles\\chhattisgarh_agribound_ftw_agriculture_field.shp": {
+      "sha256": "816368280a5a8c0301f7620cc224efdb8f94c5f1df7b45bcf65cc02fb066e1dc"
+    }
+  },
+  "summary": {
+    "blocks_count": 146,
+    "districts_count": 33,
+    "total_sample_polygons": 19800,
+    "total_sample_area_ha": 1953.58
+  }
+}

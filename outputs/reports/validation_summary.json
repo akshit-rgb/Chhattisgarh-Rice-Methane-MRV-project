@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED_NO_INDEPENDENT_OBSERVATIONS",
+  "n_observations": 0,
+  "sites": [],
+  "ml_residual_enabled": false,
+  "verdict": "BLOCKED",
+  "message": "data/validation/flux_observations.csv contains 0 verified rows."
+}
