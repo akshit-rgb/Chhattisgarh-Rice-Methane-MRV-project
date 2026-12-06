@@ -1,0 +1,4 @@
+study_doi,site,lat,lon,year,season,cultivar,water_regime,organic_amendment,amendment_rate_t_ha,soil_class,soil_clay_pct,soil_soc_g_kg,soil_ph,lst_c,method,n_replicates,flux_kg_ha_day,flux_sd,seasonal_kg_ha,notes
+demo/fixture-1,Demo_Site_A,21.25,81.63,2023,Kharif,Swarna,continuously_flooded,none,0.0,Dorsa,32.0,9.5,7.0,28.0,closed_chamber,3,0.90,0.12,81.0,Synthetic unit-test fixture only
+demo/fixture-2,Demo_Site_B,21.13,81.53,2023,Kharif,MTU1010,single_drainage,none,0.0,Kanhar,42.0,12.5,7.4,28.0,closed_chamber,3,0.68,0.10,61.2,Synthetic unit-test fixture only
+demo/fixture-3,Demo_Site_C,22.08,82.14,2023,Rabi,IR64,multiple_drainage,none,0.0,Matasi,21.0,6.8,6.2,32.0,closed_chamber,3,0.52,0.09,46.8,Synthetic unit-test fixture only

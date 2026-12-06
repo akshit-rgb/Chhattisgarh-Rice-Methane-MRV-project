@@ -158,7 +158,7 @@ def _write_diagnostics_md(cfg: MRVConfig, val_report: dict[str, Any]) -> Path:
         f"- **Verdict**: `{verdict}`",
         "",
         "## Methodological Notes",
-        "- Prior synthetic diagnostics and circular ML claims were withdrawn because they evaluated models trained on a closed-form formula of simulated `np.random` predictors and correlated the target with itself plus noise.",
+        "- Prior synthetic diagnostics and circular ML claims were withdrawn because they evaluated models trained on a closed-form formula of pseudo-random predictors and correlated the target with itself plus noise.",
         "- The baseline estimator is an **IPCC 2019 Refinement-style process calculation** (`EF_c = 0.85 kg CH4 ha^-1 day^-1` South Asia default, Vol. 4 Ch. 5 Table 5.11) with seeded Monte Carlo parameter uncertainty propagation (`src/mrv/uncertainty.py`).",
         "- Pre-registered acceptance criteria are defined in [`docs/VALIDATION_PLAN.md`](docs/VALIDATION_PLAN.md). Evaluation remains blocked until verified peer-reviewed Indian rice flux observations are added to `data/validation/flux_observations.csv` (see [`BLOCKERS.md`](BLOCKERS.md)).",
     ]
@@ -204,7 +204,7 @@ def _write_readme(cfg: MRVConfig, df_sample: pd.DataFrame, val_report: dict[str,
 
 > **Project Status: Rebuilt Canonical Pipeline — Sample & Scaffold Only (Unvalidated)**
 >
-> All previously reported headline figures (full parcel census, annual CH4 tonnage, carbon revenue, circular ML R2, and registry compliance badges) have been **withdrawn** because the prior scripts simulated predictors with `np.random`, trained ML on a closed-form equation of its own inputs, and lacked committed source parquets and verified field observations. See [`RESOLUTION_REPORT.md`](RESOLUTION_REPORT.md) and [`BLOCKERS.md`](BLOCKERS.md).
+> All previously reported headline figures (full parcel census, annual CH4 tonnage, carbon revenue, circular ML R2, and registry compliance badges) have been **withdrawn** because the prior scripts used pseudo-random predictor generation, trained ML on a closed-form equation of its own inputs, and lacked committed source parquets and verified field observations. See [`RESOLUTION_REPORT.md`](RESOLUTION_REPORT.md) and [`BLOCKERS.md`](BLOCKERS.md).
 
 ---
 

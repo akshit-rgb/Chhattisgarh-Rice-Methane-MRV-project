@@ -2,7 +2,7 @@
 
 > **Project Status: Rebuilt Canonical Pipeline — Sample & Scaffold Only (Unvalidated)**
 >
-> All previously reported headline figures (full parcel census, annual CH4 tonnage, carbon revenue, circular ML R2, and registry compliance badges) have been **withdrawn** because the prior scripts simulated predictors with `np.random`, trained ML on a closed-form equation of its own inputs, and lacked committed source parquets and verified field observations. See [`RESOLUTION_REPORT.md`](RESOLUTION_REPORT.md) and [`BLOCKERS.md`](BLOCKERS.md).
+> All previously reported headline figures (full parcel census, annual CH4 tonnage, carbon revenue, circular ML R2, and registry compliance badges) have been **withdrawn** because the prior scripts used pseudo-random predictor generation, trained ML on a closed-form equation of its own inputs, and lacked committed source parquets and verified field observations. See [`RESOLUTION_REPORT.md`](RESOLUTION_REPORT.md) and [`BLOCKERS.md`](BLOCKERS.md).
 
 ---
 

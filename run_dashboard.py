@@ -9,12 +9,12 @@ Usage:
   python run_dashboard.py
 """
 
+import http.server
 import os
+import socket
+import socketserver
 import sys
 import webbrowser
-import http.server
-import socketserver
-import socket
 
 
 def find_free_port(preferred_port=8000, max_tries=10):
@@ -41,10 +41,10 @@ def main():
     port = find_free_port(8000)
     url = f"http://localhost:{port}/index.html"
 
-    print(f"\n[INFO] Starting local Web GIS HTTP server...")
+    print("\n[INFO] Starting local Web GIS HTTP server...")
     print(f"[INFO] Serving workspace directory: {root_dir}")
     print(f"[INFO] Dashboard URL: {url}")
-    print(f"[INFO] Opening default web browser...\n")
+    print("[INFO] Opening default web browser...\n")
 
     webbrowser.open(url)
 

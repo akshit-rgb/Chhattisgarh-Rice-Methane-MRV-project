@@ -1,0 +1,205 @@
+{
+  "generated_at_utc": "2026-12-06T04:15:18.992041+00:00",
+  "code_commit": "1bacdd2",
+  "ee_project_env_var": "EE_PROJECT_ID",
+  "ee_project_configured": false,
+  "geometry_source": "data\\raw\\boundaries\\chhattisgarh_blocks_146.geojson",
+  "block_count": 146,
+  "reducer": "ee.Reducer.mean() via reduceRegions over block polygons",
+  "windows": [
+    {
+      "year": 2019,
+      "season": "Kharif",
+      "start": "2019-06-15",
+      "end": "2019-11-15"
+    },
+    {
+      "year": 2019,
+      "season": "Rabi",
+      "start": "2019-01-15",
+      "end": "2019-05-15"
+    },
+    {
+      "year": 2020,
+      "season": "Kharif",
+      "start": "2020-06-15",
+      "end": "2020-11-15"
+    },
+    {
+      "year": 2020,
+      "season": "Rabi",
+      "start": "2020-01-15",
+      "end": "2020-05-15"
+    },
+    {
+      "year": 2021,
+      "season": "Kharif",
+      "start": "2021-06-15",
+      "end": "2021-11-15"
+    },
+    {
+      "year": 2021,
+      "season": "Rabi",
+      "start": "2021-01-15",
+      "end": "2021-05-15"
+    },
+    {
+      "year": 2022,
+      "season": "Kharif",
+      "start": "2022-06-15",
+      "end": "2022-11-15"
+    },
+    {
+      "year": 2022,
+      "season": "Rabi",
+      "start": "2022-01-15",
+      "end": "2022-05-15"
+    },
+    {
+      "year": 2023,
+      "season": "Kharif",
+      "start": "2023-06-15",
+      "end": "2023-11-15"
+    },
+    {
+      "year": 2023,
+      "season": "Rabi",
+      "start": "2023-01-15",
+      "end": "2023-05-15"
+    },
+    {
+      "year": 2024,
+      "season": "Kharif",
+      "start": "2024-06-15",
+      "end": "2024-11-15"
+    },
+    {
+      "year": 2024,
+      "season": "Rabi",
+      "start": "2024-01-15",
+      "end": "2024-05-15"
+    },
+    {
+      "year": 2025,
+      "season": "Kharif",
+      "start": "2025-06-15",
+      "end": "2025-11-15"
+    },
+    {
+      "year": 2025,
+      "season": "Rabi",
+      "start": "2025-01-15",
+      "end": "2025-05-15"
+    },
+    {
+      "year": 2026,
+      "season": "Kharif",
+      "start": "2026-06-15",
+      "end": "2026-11-15"
+    },
+    {
+      "year": 2026,
+      "season": "Rabi",
+      "start": "2026-01-15",
+      "end": "2026-05-15"
+    }
+  ],
+  "columns": {
+    "vv_dry_db": {
+      "asset_id": "COPERNICUS/S1_GRD",
+      "band": "VV",
+      "window": "pre-season 45 days",
+      "scale_m": 10,
+      "reducer": "median",
+      "mask": "IW mode, VV+VH, JRC GSW occurrence > 80 excluded"
+    },
+    "flood_frequency": {
+      "asset_id": "COPERNICUS/S1_GRD",
+      "band": "VV",
+      "window": "seasonal",
+      "scale_m": 10,
+      "reducer": "mean(VV < -15.0 dB)",
+      "mask": "IW mode, JRC GSW occurrence > 80 excluded"
+    },
+    "inundation_days": {
+      "asset_id": "COPERNICUS/S1_GRD",
+      "band": "VV",
+      "window": "seasonal",
+      "scale_m": 10,
+      "reducer": "flood_frequency * season_length_days",
+      "mask": "IW mode, JRC GSW occurrence > 80 excluded"
+    },
+    "msd_rebound_db": {
+      "asset_id": "COPERNICUS/S1_GRD",
+      "band": "VV",
+      "window": "mid-season vs vegetative",
+      "scale_m": 10,
+      "reducer": "p90 - p10 VV within season",
+      "mask": "IW mode, JRC GSW occurrence > 80 excluded"
+    },
+    "savi_mean": {
+      "asset_id": "COPERNICUS/S2_SR_HARMONIZED",
+      "band": "B8, B4",
+      "window": "seasonal",
+      "scale_m": 10,
+      "reducer": "median(1.5*(B8-B4)/(B8+B4+0.5))",
+      "mask": "SCL/QA60 cloud mask, CLOUDY_PIXEL_PERCENTAGE < 25"
+    },
+    "lswi_mean": {
+      "asset_id": "COPERNICUS/S2_SR_HARMONIZED",
+      "band": "B8, B11",
+      "window": "seasonal",
+      "scale_m": 20,
+      "reducer": "median((B8-B11)/(B8+B11))",
+      "mask": "SCL/QA60 cloud mask, CLOUDY_PIXEL_PERCENTAGE < 25"
+    },
+    "precip_season_mm": {
+      "asset_id": "UCSB-CHG/CHIRPS/DAILY",
+      "band": "precipitation",
+      "window": "seasonal",
+      "scale_m": 5566,
+      "reducer": "mean of seasonal sum",
+      "mask": "none"
+    },
+    "lst_celsius": {
+      "asset_id": "MODIS/061/MOD11A2",
+      "band": "LST_Day_1km",
+      "window": "seasonal",
+      "scale_m": 1000,
+      "reducer": "mean(LST_Day_1km * 0.02 - 273.15)",
+      "mask": "QC_Day good quality bits"
+    },
+    "soc_g_kg": {
+      "asset_id": "projects/soilgrids-isric/soc_mean",
+      "band": "soc_0-5cm_mean, soc_5-15cm_mean, soc_15-30cm_mean",
+      "window": "static",
+      "scale_m": 250,
+      "reducer": "depth-weighted mean (0-30 cm) * 0.1",
+      "mask": "cropland / valid soil pixels"
+    },
+    "clay_pct": {
+      "asset_id": "projects/soilgrids-isric/clay_mean",
+      "band": "clay_0-5cm_mean, clay_5-15cm_mean, clay_15-30cm_mean",
+      "window": "static",
+      "scale_m": 250,
+      "reducer": "depth-weighted mean (0-30 cm) * 0.1",
+      "mask": "valid soil pixels"
+    },
+    "soil_ph": {
+      "asset_id": "projects/soilgrids-isric/phh2o_mean",
+      "band": "phh2o_0-5cm_mean, phh2o_5-15cm_mean, phh2o_15-30cm_mean",
+      "window": "static",
+      "scale_m": 250,
+      "reducer": "depth-weighted mean (0-30 cm) * 0.1",
+      "mask": "valid soil pixels"
+    },
+    "jrc_perm_water_pct": {
+      "asset_id": "JRC/GSW1_4/GlobalSurfaceWater",
+      "band": "occurrence",
+      "window": "static",
+      "scale_m": 30,
+      "reducer": "mean(occurrence > 80) * 100",
+      "mask": "none"
+    }
+  }
+}

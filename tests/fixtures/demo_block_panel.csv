@@ -1,0 +1,4 @@
+block_id,LGD_Code,district_name,block_name,year,season,field_area_ha,flood_frequency,lswi_mean,savi_mean,inundation_days,water_regime,soil_ph,clay_pct,soc_g_kg,lst_celsius
+CG_LGD_3638,3638,Bemetara,NAWAGARH,2024,Kharif,1000.0,0.65,0.35,0.60,90.0,continuously_flooded,7.0,32.0,9.5,28.0
+CG_LGD_3647,3647,Janjgir-Champa,NAWAGARH,2024,Kharif,800.0,0.50,0.28,0.55,80.0,single_drainage,6.8,30.0,9.0,28.0
+CG_LGD_3639,3639,Durg,PATAN,2024,Rabi,500.0,0.55,0.25,0.50,85.0,multiple_drainage,7.4,42.0,12.5,35.0

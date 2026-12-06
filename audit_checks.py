@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import ast
 import hashlib
-import json
 import re
 import sys
 from pathlib import Path
@@ -38,8 +37,14 @@ def check_c01_census_reproducibility() -> tuple[bool, str]:
     if readme.exists():
         text = readme.read_text(encoding="utf-8", errors="ignore")
         if "14,405,396 verified" in text or "14,405,396 real" in text:
-            return False, "README still claims 14,405,396 verified parcels without committed parquet"
-    return True, "Census module & field footprint provenance documented without unsupported 14.4M claim"
+            return (
+                False,
+                "README still claims 14,405,396 verified parcels without committed parquet",
+            )
+    return (
+        True,
+        "Census module & field footprint provenance documented without unsupported 14.4M claim",
+    )
 
 
 def check_c02_no_synthetic_parcel_generators() -> tuple[bool, str]:
@@ -59,12 +64,17 @@ def check_c02_no_synthetic_parcel_generators() -> tuple[bool, str]:
     gdf = gpd.read_file(raw_blk)
     # Synthetic Voronoi boxes had <= 6 vertices each
     min_verts = min(
-        len(geom.exterior.coords) if geom.geom_type == "Polygon" else 999
-        for geom in gdf.geometry
+        len(geom.exterior.coords) if geom.geom_type == "Polygon" else 999 for geom in gdf.geometry
     )
     if min_verts <= 6:
-        return False, f"Raw blocks GeoJSON contains synthetic box polygons (min vertices={min_verts})"
-    return True, f"No synthetic generators in active src/; raw blocks verified (min vertices={min_verts})"
+        return (
+            False,
+            f"Raw blocks GeoJSON contains synthetic box polygons (min vertices={min_verts})",
+        )
+    return (
+        True,
+        f"No synthetic generators in active src/; raw blocks verified (min vertices={min_verts})",
+    )
 
 
 def check_c03_nawagarh_and_lgd_documented() -> tuple[bool, str]:
@@ -77,7 +87,10 @@ def check_c03_nawagarh_and_lgd_documented() -> tuple[bool, str]:
     missing = [n for n in needed if n not in txt]
     if missing:
         return False, f"docs/DATA_DICTIONARY.md missing documentation for: {missing}"
-    return True, "Nawagarh LGD 3638/3647 and Baikunthpur LGD 7144 documented in docs/DATA_DICTIONARY.md"
+    return (
+        True,
+        "Nawagarh LGD 3638/3647 and Baikunthpur LGD 7144 documented in docs/DATA_DICTIONARY.md",
+    )
 
 
 def check_c04_block_key_integrity() -> tuple[bool, str]:
@@ -85,7 +98,7 @@ def check_c04_block_key_integrity() -> tuple[bool, str]:
     for rel in [
         "data/raw/boundaries/chhattisgarh_blocks_146.geojson",
         "data/processed/chhattisgarh_blocks_essential.geojson",
-        "data/processed/shapefiles/chhattisgarh_blocks_mrv.shp",
+        "data/processed/shapefiles/chhattisgarh_blocks_essential.shp",
     ]:
         blk_geo = ROOT / rel
         if not blk_geo.exists():
@@ -103,7 +116,10 @@ def check_c04_block_key_integrity() -> tuple[bool, str]:
             return False, f"{rel}: missing LGD_Code column"
         row_3638 = gdf[gdf["LGD_Code"] == 3638]
         if row_3638.empty or str(row_3638.iloc[0][dist_col]).strip().lower() != "bemetara":
-            return False, f"{rel}: LGD_Code 3638 has district={row_3638[dist_col].tolist()}, expected Bemetara"
+            return (
+                False,
+                f"{rel}: LGD_Code 3638 has district={row_3638[dist_col].tolist()}, expected Bemetara",
+            )
 
     # Also check canonical processed panel if present
     panel = ROOT / "data" / "processed" / "mrv_block_panel.csv"
@@ -129,7 +145,10 @@ def check_c05_no_stale_bemetara_nawagarh_artifact() -> tuple[bool, str]:
             if "LGD_Code" in df.columns and "Field_Count" in df.columns:
                 r = df[df["LGD_Code"] == 3638]
                 if not r.empty and int(r.iloc[0]["Field_Count"]) == 9:
-                    return False, f"{rel} still contains corrupted Bemetara-Nawagarh (3638) Field_Count=9"
+                    return (
+                        False,
+                        f"{rel} still contains corrupted Bemetara-Nawagarh (3638) Field_Count=9",
+                    )
     return True, "Corrupted Bemetara-Nawagarh (9-parcel) artifact removed/quarantined"
 
 
@@ -187,7 +206,10 @@ def check_c08_no_nprandom_in_ingest() -> tuple[bool, str]:
         if re.search(r"\bnp\.random\b", py.read_text(encoding="utf-8", errors="ignore"))
     ]
     if hits or legacy_random:
-        return False, f"Random calls in non-uncertainty modules: mrv={hits}, top_src={legacy_random}"
+        return (
+            False,
+            f"Random calls in non-uncertainty modules: mrv={hits}, top_src={legacy_random}",
+        )
     return True, "Zero random generation in ingest/extraction/census/rice_mask modules"
 
 
@@ -271,7 +293,10 @@ def check_c12_canonical_pipeline_and_no_autopush() -> tuple[bool, str]:
                 else:
                     seen[h] = fp.name
             if dups:
-                return False, f"Byte-identical duplicate files in {folder.relative_to(ROOT)}: {dups}"
+                return (
+                    False,
+                    f"Byte-identical duplicate files in {folder.relative_to(ROOT)}: {dups}",
+                )
     return True, "Canonical src/mrv/ pipeline only, no duplicates, no auto-push"
 
 
@@ -359,8 +384,14 @@ def check_c15_validation_dataset_provenance() -> tuple[bool, str]:
     upag = ROOT / "data" / "raw" / "benchmarks" / "icrisat_upag_chhattisgarh_tables.csv"
     if upag.exists():
         df_u = pd.read_csv(upag)
-        if "source" in df_u.columns and df_u["source"].astype(str).str.contains("ICRISAT DLD", na=False).any():
-            return False, "icrisat_upag_chhattisgarh_tables.csv still carries false 'ICRISAT DLD' source label"
+        if (
+            "source" in df_u.columns
+            and df_u["source"].astype(str).str.contains("ICRISAT DLD", na=False).any()
+        ):
+            return (
+                False,
+                "icrisat_upag_chhattisgarh_tables.csv still carries false 'ICRISAT DLD' source label",
+            )
     return True, "Validation schema valid; no misattributed ICRISAT/UPAg source labels"
 
 
