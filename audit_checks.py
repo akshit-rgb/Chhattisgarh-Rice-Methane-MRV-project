@@ -79,17 +79,17 @@ def check_c02_no_synthetic_parcel_generators() -> tuple[bool, str]:
 
 def check_c03_nawagarh_and_lgd_documented() -> tuple[bool, str]:
     """C03: Data dictionary documents the 146 blocks, Nawagarh collision (3638/3647), and LGD 7144."""
-    dd = ROOT / "docs" / "DATA_DICTIONARY.md"
+    dd = ROOT / "DATA_DICTIONARY.md"
     if not dd.exists():
-        return False, "Missing docs/DATA_DICTIONARY.md"
+        return False, "Missing DATA_DICTIONARY.md"
     txt = dd.read_text(encoding="utf-8", errors="ignore")
     needed = ["3638", "3647", "7144", "Nawagarh", "146"]
     missing = [n for n in needed if n not in txt]
     if missing:
-        return False, f"docs/DATA_DICTIONARY.md missing documentation for: {missing}"
+        return False, f"DATA_DICTIONARY.md missing documentation for: {missing}"
     return (
         True,
-        "Nawagarh LGD 3638/3647 and Baikunthpur LGD 7144 documented in docs/DATA_DICTIONARY.md",
+        "Nawagarh LGD 3638/3647 and Baikunthpur LGD 7144 documented in DATA_DICTIONARY.md",
     )
 
 

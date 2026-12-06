@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chhattisgarh 146-Block Rice MRV — Sample &amp; Geometry Explorer</title>
+  <title>Chhattisgarh 146-Block Rice MRV — Observed Sample &amp; Status Dashboard</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { display: flex; flex-direction: column; height: 100vh; background: #0b1120; color: #f8fafc; }
     #banner {
-      background: #7c2d12; color: #ffedd5; padding: 8px 16px; font-size: 12.5px;
+      background: #7c2d12; color: #ffedd5; padding: 8px 16px; font-size: 12px;
       border-bottom: 1px solid #ea580c; line-height: 1.4;
     }
     #navbar {
@@ -20,14 +20,18 @@
     #navbar h1 { font-size: 15px; color: #38bdf8; }
     #main { flex: 1; display: flex; overflow: hidden; }
     #sidebar {
-      width: 360px; background: #111827; border-right: 1px solid #1f2937;
-      padding: 14px 16px; overflow-y: auto;
+      width: 400px; background: #111827; border-right: 1px solid #1f2937;
+      padding: 12px 14px; overflow-y: auto;
     }
     #map { flex: 1; height: 100%; }
-    .card { background: #1f2937; border: 1px solid #374151; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
-    .label { font-size: 11px; color: #9ca3af; text-transform: uppercase; }
-    .val { font-size: 18px; font-weight: 700; color: #38bdf8; margin-top: 2px; }
-    .row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-bottom: 1px solid #374151; }
+    .card { background: #1f2937; border: 1px solid #374151; border-radius: 8px; padding: 10px 12px; margin-bottom: 9px; }
+    .tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+    .tag-obs { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+    .tag-mod { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+    .tag-val { background: rgba(248, 113, 113, 0.2); color: #f87171; }
+    .label { font-size: 10.5px; color: #9ca3af; text-transform: uppercase; }
+    .val { font-size: 16px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+    .row { display: flex; justify-content: space-between; font-size: 11.5px; padding: 3.5px 0; border-bottom: 1px solid #374151; }
     .row:last-child { border-bottom: none; }
     footer { background: #0f172a; border-top: 1px solid #1e293b; padding: 6px 16px; font-size: 11px; color: #94a3b8; }
   </style>
@@ -35,32 +39,43 @@
 <body>
   <div id="banner">
     <strong>STATUS: SAMPLE &amp; PIPELINE SCAFFOLD ONLY (UNVALIDATED).</strong>
-    Full 14.4M FTW census, live Google Earth Engine retrievals, rice classification ground points, and independent chamber observations are pending (see <code>BLOCKERS.md</code>).
-    Metrics below reflect only the committed 19,800-polygon FTW sample (1,953.58 ha) across 146 blocks / 33 districts. No CH4 tonnage or carbon revenue is claimed here.
+    Full 14.4M FTW census, live GEE retrievals, rice classification ground points, and independent chamber observations are pending (see <code>BLOCKERS.md</code>).
+    No CH4 tonnage, verified emission reductions, or carbon-credit revenue is claimed.
   </div>
   <div id="navbar">
-    <h1>Chhattisgarh 146-Block Rice MRV — Geometry &amp; FTW Sample Explorer</h1>
-    <span style="font-size:12px;color:#94a3b8;">Storage: EPSG:4326 | Areas: ESRI:102028</span>
+    <h1>Chhattisgarh 146-Block Rice MRV — Audit &amp; Sample Explorer (v0.2.0)</h1>
+    <span style="font-size:11.5px;color:#94a3b8;">Storage: EPSG:4326 | Area CRS: ESRI:102028 | GWP100(CH4): 27.0</span>
   </div>
   <div id="main">
     <div id="sidebar">
       <div class="card">
-        <div class="label">Committed Blocks / Districts</div>
-        <div class="val">146 Blocks / 33 Districts</div>
+        <span class="tag tag-obs">Observed / Committed Sample Data</span>
+        <div class="row"><span>Spatial Coverage</span><strong>146 Blocks / 33 Districts</strong></div>
+        <div class="row"><span>Temporal Coverage (Planned)</span><strong>2019-2026 (GEE pending)</strong></div>
+        <div class="row"><span>FTW Sample Polygons (All Crops)</span><strong>19,800 (1,953.58 ha)</strong></div>
       </div>
       <div class="card">
-        <div class="label">FTW Sample Polygons (All Crops, Not Rice-Only)</div>
-        <div class="val">19,800 (1,953.58 ha)</div>
+        <span class="tag tag-mod">Modelled Estimates, Scenarios &amp; Uncertainty</span>
+        <div class="row"><span>Methodology</span><strong>IPCC 2019-style (EFc=0.85)</strong></div>
+        <div class="row"><span>Modelled CH4 / Rice Area</span><strong>Blocked (no live GEE)</strong></div>
+        <div class="row"><span>AWD / DSR Scenarios</span><strong>Blocked (no baseline)</strong></div>
+        <div class="row"><span>Uncertainty Method</span><strong>Monte Carlo (parameter budget)</strong></div>
+      </div>
+      <div class="card">
+        <span class="tag tag-val">Independent Validation Results</span>
+        <div class="row"><span>Method</span><strong>LOSO / LODO CV (kg/ha/day)</strong></div>
+        <div class="row"><span>Verified Flux Observations</span><strong>n = 0</strong></div>
+        <div class="row"><span>Validation Status</span><strong>BLOCKED_NO_INDEPENDENT_OBSERVATIONS</strong></div>
       </div>
       <div class="card" id="inspector">
-        <div class="label">Selected Block (Click Map)</div>
-        <div id="blk-details" style="margin-top:6px;font-size:12px;color:#cbd5e1;">Click any block polygon to inspect LGD code, area (ESRI:102028), and FTW sample counts.</div>
+        <div class="label">Selected Block Inspector (Click Polygon)</div>
+        <div id="blk-details" style="margin-top:6px;font-size:11.5px;color:#cbd5e1;">Click any block polygon to inspect LGD code, area (ESRI:102028), and FTW sample counts.</div>
       </div>
     </div>
     <div id="map"></div>
   </div>
   <footer>
-    Data sources: LGD ADM3 boundaries (simplified; LGD 3638 corrected to Bemetara); Fields of the World (FTW) 19,800-polygon sample (600/district). See docs/DATA_DICTIONARY.md and BLOCKERS.md.
+    Data sources: Simplified LGD ADM3 boundaries (LGD 3638 corrected to Bemetara; 7144 = Baikunthpur); FTW 19,800-polygon sample (600/district). Limitations: see LIMITATIONS.md &amp; BLOCKERS.md.
   </footer>
   <script>
     const blocksGeo = {

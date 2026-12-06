@@ -1,6 +1,11 @@
 # Changelog
 
 ## [0.2.0] - 2026-12-06
+### Added (`audit/scientific-and-technical-correction`)
+- **Mitigation Scenarios (`src/mrv/scenarios.py`)**: Low/central/high AWD and DSR tiers separating baseline emissions, project emissions (including N₂O trade-offs), gross reductions, leakage deductions, uncertainty deductions, and net modelled mitigation potential with yield (`>= -5%`) and water-use (`>= 0%`) safeguards.
+- **Complete Audit & Reconciliation Documentation**: Added `AUDIT_REPORT.md`, `VALIDATION_REPORT.md` (Phase 6 report reconciliation + Phase 7 chamber bias investigation), `METHODOLOGY.md`, `MODEL_CARD.md`, `LIMITATIONS.md`, and root `DATA_DICTIONARY.md`; expanded `README.md` to all 13 sections and updated `index.html` with explicit Observed/Modelled/Scenario/Validation/Uncertainty separation.
+- **Expanded Test Suite**: Added `tests/test_scenarios.py` and `tests/test_geometry_and_errors.py`.
+
 ### Fixed
 - **Block Key Integrity (`F-08`)**: Fixed `LGD_Code == 3638` (`NAWAGARH`) district misassignment (`Janjgir-Champa` -> `Bemetara`), separated the two Nawagarh blocks (`CG_LGD_3638` Bemetara vs `CG_LGD_3647` Janjgir-Champa), verified `LGD_Code == 7144` (Baikunthpur, Korea), enforced immutable `block_id` joins across all modules, and eliminated the corrupted 9-parcel Bemetara-Nawagarh summary row.
 - **Boundary & CRS Integrity (`F-01`, `F-19`)**: Replaced synthetic 4-vertex polygons in `data/raw/boundaries/` with real 146-block / 33-district LGD polygons (`EPSG:4326`), standardized projected shapefile CRS (`EPSG:32644`) across `data/processed/shapefiles/` (fixing the CRS84 `.prj` on `chhattisgarh_blocks_essential.shp`), and computed all areas in equal-area `ESRI:102028` (documenting `-0.03%` statewide / `0.19%` max block distortion vs UTM 44N).
