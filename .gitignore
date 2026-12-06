@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .coverage
 *.log
+*.egg-info/
 
 # Environment & config
 .env
