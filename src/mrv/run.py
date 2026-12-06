@@ -13,9 +13,19 @@ from mrv.io import load_vector, validate_block_frame
 from mrv.process_model import run_emissions
 from mrv.reporting import run_reporting
 from mrv.rice_mask import run_rice_mask
+from mrv.scenarios import run_scenarios
 from mrv.validation import run_validation
 
-STAGES = ("ingest", "census", "features", "rice_mask", "emissions", "validate", "report")
+STAGES = (
+    "ingest",
+    "census",
+    "features",
+    "rice_mask",
+    "emissions",
+    "scenarios",
+    "validate",
+    "report",
+)
 
 
 def run_ingest(cfg: MRVConfig, dry_run: bool = False) -> dict:
@@ -48,6 +58,7 @@ def run_pipeline(
         "features": run_gee_extract,
         "rice_mask": run_rice_mask,
         "emissions": run_emissions,
+        "scenarios": run_scenarios,
         "validate": run_validation,
         "report": run_reporting,
     }

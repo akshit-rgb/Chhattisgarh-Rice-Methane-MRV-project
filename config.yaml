@@ -54,6 +54,18 @@ emissions:
   # Illustrative AWD reduction range (irrigated lowland only, Verra VM0051 scope; excludes rainfed Kharif)
   awd_reduction_range: [0.30, 0.50]
 
+scenarios:
+  leakage_fraction: 0.05
+  uncertainty_deduction_fraction: 0.15
+  awd:
+    low: {adoption_fraction: 0.15, ch4_reduction_fraction: 0.30, n2o_penalty_fraction_of_ch4_saved: 0.12, water_savings_pct: 18.0, yield_change_pct: 0.0, cost_usd_per_ha: 45.0}
+    central: {adoption_fraction: 0.35, ch4_reduction_fraction: 0.40, n2o_penalty_fraction_of_ch4_saved: 0.10, water_savings_pct: 25.0, yield_change_pct: 1.5, cost_usd_per_ha: 40.0}
+    high: {adoption_fraction: 0.60, ch4_reduction_fraction: 0.50, n2o_penalty_fraction_of_ch4_saved: 0.08, water_savings_pct: 30.0, yield_change_pct: 2.5, cost_usd_per_ha: 35.0}
+  dsr:
+    low: {adoption_fraction: 0.10, ch4_reduction_fraction: 0.45, n2o_penalty_fraction_of_ch4_saved: 0.18, water_savings_pct: 22.0, yield_change_pct: -3.0, cost_usd_per_ha: 55.0}
+    central: {adoption_fraction: 0.25, ch4_reduction_fraction: 0.55, n2o_penalty_fraction_of_ch4_saved: 0.15, water_savings_pct: 28.0, yield_change_pct: -1.0, cost_usd_per_ha: 50.0}
+    high: {adoption_fraction: 0.45, ch4_reduction_fraction: 0.65, n2o_penalty_fraction_of_ch4_saved: 0.12, water_savings_pct: 35.0, yield_change_pct: 0.5, cost_usd_per_ha: 45.0}
+
 validation:
   # Pre-registered thresholds (evaluated strictly against independent data in data/validation/)
   min_observations_for_ml: 30
