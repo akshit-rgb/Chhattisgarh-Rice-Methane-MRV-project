@@ -9,6 +9,8 @@ __pycache__/
 # Environment & config
 .env
 .env.local
+.venv/
+venv/
 .ipynb_checkpoints/
 .Rhistory
 

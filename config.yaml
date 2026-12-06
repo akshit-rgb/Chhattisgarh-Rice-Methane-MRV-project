@@ -1,0 +1,63 @@
+project:
+  name: "chhattisgarh-rice-methane-mrv"
+  state: "Chhattisgarh"
+  expected_blocks: 146
+  expected_districts: 33
+  ee_project_env_var: "EE_PROJECT_ID"
+
+crs:
+  storage: "EPSG:4326"
+  analysis: "EPSG:32644"
+  equal_area: "ESRI:102028"
+  utm_distortion_note: "EPSG:32644 (UTM 44N) differs from ESRI:102028 across Chhattisgarh (~80.2E-84.4E) by -0.03% statewide and up to 0.19% per block."
+
+paths:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  validation_dir: "data/validation"
+  outputs_dir: "outputs"
+  reports_dir: "outputs/reports"
+  figures_dir: "outputs/figures"
+  models_dir: "models"
+  boundaries_raw: "data/raw/boundaries/chhattisgarh_blocks_146.geojson"
+  districts_raw: "data/raw/boundaries/chhattisgarh_districts_33.geojson"
+  field_sample_shp: "data/processed/shapefiles/chhattisgarh_agribound_ftw_agriculture_field.shp"
+  flux_observations: "data/validation/flux_observations.csv"
+  manifest_csv: "data/MANIFEST.csv"
+
+seasons:
+  years: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  kharif:
+    start_mm_dd: "06-15"
+    end_mm_dd: "11-15"
+  rabi:
+    start_mm_dd: "01-15"
+    end_mm_dd: "05-15"
+
+emissions:
+  # IPCC AR6 WG1 Table 7.15: non-fossil (biogenic) CH4 GWP100 = 27.0 (fossil = 29.8).
+  # Confirm target registry requirement before final reporting (see BLOCKERS.md).
+  gwp100_ch4: 27.0
+  gwp100_ch4_label: "IPCC AR6 non-fossil CH4 (Table 7.15)"
+  gwp100_n2o: 273.0
+  # IPCC 2019 Refinement to 2006 Guidelines, Vol 4 Ch 5 Table 5.11:
+  # South Asia regional default EF_c = 0.85 kg CH4/ha/day (error range: 0.58 - 1.26)
+  # Global default EF_c = 1.19 kg CH4/ha/day (error range: 0.80 - 1.76)
+  ipcc_2019_efc_south_asia: 0.85
+  ipcc_2019_efc_south_asia_ci: [0.58, 1.26]
+  ipcc_2019_efc_global: 1.19
+  q10_temperature: 2.2
+  t_ref_celsius: 28.0
+  monte_carlo_draws: 5000
+  monte_carlo_seed: 42
+  # Illustrative AWD reduction range (irrigated lowland only, Verra VM0051 scope; excludes rainfed Kharif)
+  awd_reduction_range: [0.30, 0.50]
+
+validation:
+  # Pre-registered thresholds (evaluated strictly against independent data in data/validation/)
+  min_observations_for_ml: 30
+  loso_cv_max_rmse_kg_ha_day: 0.50
+  loso_cv_min_ccc: 0.60
+  bootstrap_resamples: 1000
+  seed: 42

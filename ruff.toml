@@ -1,0 +1,11 @@
+target-version = "py311"
+line-length = 100
+extend-exclude = ["legacy", ".venv", "data", "outputs"]
+
+[lint]
+select = ["E", "F", "I", "BLE", "SIM", "RUF", "B", "UP", "S"]
+ignore = ["E501"]
+
+[lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+"audit_checks.py" = ["S101", "S603"]
