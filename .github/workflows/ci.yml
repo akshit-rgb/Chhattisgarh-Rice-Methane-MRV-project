@@ -2,7 +2,7 @@ name: MRV Quality & Integrity CI
 
 on:
   push:
-    branches: ["main", "resolve-all-issues"]
+    branches: ["main"]
   pull_request:
     branches: ["main"]
 

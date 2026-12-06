@@ -22,7 +22,7 @@ Canonical package [`src/mrv/`](src/mrv/) driven by [`config.yaml`](config.yaml) 
 
 `ingest -> census -> features -> rice_mask -> emissions -> scenarios -> validate -> report`
 
-Legacy scripts (44 files), synthetic benchmark CSVs, and legacy GEE scripts are archived under [`legacy/`](legacy/README.md).
+Legacy scripts (44 superseded scripts), synthetic benchmark CSVs, and old GEE dashboard scripts have been removed from `main` (preserved in pre-remediation git history at commit `14dd0f0`).
 
 ## 4. Data Sources & Committed Sample Summary
 

@@ -2,7 +2,7 @@
 
 `flux_observations.csv` holds independent closed-chamber or eddy-covariance CH₄ flux measurements from published, peer-reviewed Indian rice studies.
 
-**Current Status**: Schema initialized with 0 verified rows. Previously committed benchmark CSVs contained synthetic `np.random` N₂O draws and unverified curves, so they were quarantined to `legacy/synthetic_benchmarks/`.
+**Current Status**: Schema initialized with 0 verified rows. Previously committed benchmark CSVs contained synthetic `np.random` N₂O draws and unverified curves, so they were removed from `main`.
 
 To populate `flux_observations.csv`, every row must include:
 - A resolved, verified `study_doi`

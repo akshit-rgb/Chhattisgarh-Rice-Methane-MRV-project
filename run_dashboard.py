@@ -57,7 +57,7 @@ def main():
         with socketserver.TCPServer(("", port), CustomHandler) as httpd:
             print("=" * 76)
             print(f"✨ Web GIS Dashboard live at: {url}")
-            print("✨ Features: 146 Blocks Choropleth, 10m Field Parcels, Policy Sliders")
+            print("✨ Features: 146 Blocks Choropleth, FTW Sample Counts, Validation Status")
             print("✨ Press Ctrl+C in this terminal to shut down the server.")
             print("=" * 76 + "\n")
             httpd.serve_forever()

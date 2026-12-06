@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-06T04:26:58.345801+00:00",
-  "code_commit": "1102ad6",
+  "generated_at_utc": "2026-12-06T05:18:04.118543+00:00",
+  "code_commit": "9bead60",
   "ee_project_env_var": "EE_PROJECT_ID",
   "ee_project_configured": false,
   "geometry_source": "data\\raw\\boundaries\\chhattisgarh_blocks_146.geojson",
